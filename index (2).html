@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Global Facility Solutions Inc. | Careers</title>
+<style>
+:root {
+  --orange-dark: #b45309;
+  --orange-primary: #d97706;
+  --orange-light: #f59e0b;
+  --orange-bg: #fffbeeb0;
+  --bg: #fdfbf7;
+  --white: #ffffff;
+  --text: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --green: #15803d;
+  --red: #b91c1c;
+  --shadow: 0 8px 24px #b4530914;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+header {
+  background: linear-gradient(135deg, #78350f, #d97706);
+  color: white;
+  padding: 20px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 3px 15px #0003;
+}
+.top {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--orange-dark);
+  font-weight: 900;
+  font-size: 17px;
+  border: 4px solid #ffffff55;
+}
+.brand h1 { font-size: 20px; margin: 0; }
+.brand small { opacity: 0.9; font-size: 12px; display: block; }
+.header-contact { font-size: 12px; text-align: right; opacity: 0.95; line-height: 1.4; }
+
+nav { display: flex; gap: 8px; }
+nav button { background: #ffffff22; color: #fff; border: 1px solid #ffffff66; padding: 8px 14px; }
+nav button:hover { background: #ffffff44; }
+
+main { max-width: 1250px; margin: 30px auto; padding: 0 18px; }
+.hero {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+  border-left: 6px solid var(--orange-primary);
+}
+.hero h2 { font-size: 32px; margin: 0 0 8px; color: var(--orange-dark); }
+.hero p { margin: 0; color: var(--muted); }
+
+.contact-card {
+  background: var(--orange-bg);
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.contact-card b { color: var(--orange-dark); }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.controls input, .controls select, .form input, .form select, .form textarea {
+  font: inherit;
+  border: 1px solid #d6d3d1;
+  border-radius: 9px;
+  padding: 11px 12px;
+  background: white;
+}
+.controls input { flex: 1; min-width: 250px; }
+.controls select { min-width: 160px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.job {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.job h3 { margin: 0 0 8px; font-size: 20px; color: var(--orange-dark); }
+.meta { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fef3c7;
+  color: var(--orange-dark);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 5px 5px 8px 0;
+}
+.status { float: right; font-size: 11px; padding: 5px 9px; border-radius: 20px; font-weight: 800; }
+.open { background: #dcfce7; color: #166534; }
+.closed { background: #fee2e2; color: #991b1b; }
+.salary { font-weight: 800; margin: 10px 0; color: var(--orange-dark); }
+
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--orange-dark);
+  margin-top: 12px;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.qualifications-list {
+  margin: 0 0 12px 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.qualifications-list li { margin-bottom: 4px; }
+
+.actions { display: flex; gap: 8px; margin-top: auto; padding-top: 15px; flex-wrap: wrap; }
+.actions button, .actions a { flex: 1; min-width: 105px; text-align: center; text-decoration: none; }
+
+button, .btn-link {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.primary { background: var(--orange-primary); color: white; }
+.primary:hover { background: var(--orange-dark); }
+.secondary { background: #f5f5f4; color: #44403c; border: 1px solid #e7e5e4; }
+.secondary:hover { background: #e7e5e4; }
+.gold { background: var(--orange-light); color: #fff; }
+.danger { background: #fee2e2; color: #b42318; }
+
+.modal { display: none; position: fixed; inset: 0; background: #291e12cc; z-index: 20; padding: 18px; overflow: auto; }
+.modal.show { display: flex; align-items: center; justify-content: center; }
+.panel { background: white; width: min(900px, 100%); max-height: 92vh; overflow: auto; border-radius: 16px; padding: 25px; position: relative; }
+.close { position: absolute; right: 15px; top: 15px; background: #f5f5f4; border-radius: 50%; width: 35px; height: 35px; padding: 0; }
+.panel h2 { margin: 0 0 15px; color: var(--orange-dark); }
+.form { display: grid; gap: 11px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.form textarea { min-height: 80px; resize: vertical; }
+.form button { background: var(--orange-primary); color: #fff; }
+
+.tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.tabs button { background: transparent; border-bottom: 3px solid transparent; border-radius: 0; }
+.tabs button.active { color: var(--orange-primary); border-color: var(--orange-primary); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #fffbeeb0; color: var(--orange-dark); }
+.tablewrap { overflow: auto; }
+.metricgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.metric { background: #fffbeeb0; border: 1px solid #fde68a; border-radius: 11px; padding: 15px; }
+.metric b { display: block; font-size: 24px; color: var(--orange-dark); }
+.small { font-size: 12px; color: var(--muted); }
+.qrbox { display: flex; align-items: center; gap: 18px; background: #fffbeeb0; border: 1px solid #fde68a; border-radius: 12px; padding: 15px; margin-top: 15px; }
+.qrbox img { width: 150px; height: 150px; background: white; }
+.notice { padding: 12px; border-radius: 9px; background: #ecfdf3; color: #166534; display: none; margin-top: 8px; }
+.empty { text-align: center; padding: 45px; background: white; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+
+@media(max-width:750px) {
+  .top { align-items: flex-start; flex-direction: column; }
+  .header-contact { text-align: left; }
+  .brand h1 { font-size: 18px; }
+  .hero h2 { font-size: 25px; }
+  .row, .metricgrid { grid-template-columns: 1fr; }
+  .panel { padding: 19px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">TGFS</div>
+      <div>
+        <h1>Team Global Facility Solutions Inc.</h1>
+        <small>Corporate Careers Portal</small>
+      </div>
+    </div>
+    <div class="header-contact">
+      📍 STI Holdings Center Bldg, 4th Floor, 6764, 1229 Ayala Ave, Makati<br>
+      📞 0917-700-9389
+    </div>
+    <nav>
+      <button onclick="sharePortal()">📤 Share Portal Link</button>
+      <button onclick="openAdmin()">⚙ Admin</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Build Your Career With Team Global</h2>
+    <p>Explore our latest opportunities in facility management, engineering, technical services, and support operations.</p>
+  </section>
+
+  <div class="contact-card">
+    <div>
+      <b>📍 Office Address:</b> STI Holdings Center Bldg, 4th Floor, 6764, 1229 Ayala Ave, Legazpi Village, Makati City, 1226 Metro Manila
+      <br><b>📞 Contact Us:</b> 0917-700-9389
+    </div>
+    <div>
+      <button class="primary" onclick="sharePortal()">📤 Share Portal Link</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="search" placeholder="🔎 Search position, location, category, qualification..." oninput="renderJobs()">
+    <select id="cat" onchange="renderJobs()"><option value="">All Categories</option></select>
+    <select id="loc" onchange="renderJobs()"><option value="">All Locations</option></select>
+    <select id="stat" onchange="renderJobs()">
+      <option value="OPEN">OPEN POSITIONS</option>
+      <option value="">ALL STATUS</option>
+      <option value="CLOSED">CLOSED</option>
+    </select>
+  </div>
+
+  <div id="jobs" class="grid"></div>
+</main>
+
+<div class="modal" id="jobModal"><div class="panel">
+  <button class="close" onclick="closeM('jobModal')">×</button>
+  <h2>Manage Job Posting</h2>
+  <form class="form" onsubmit="saveJob(event)">
+    <input type="hidden" id="editId">
+    <div class="row">
+      <input id="jTitle" required placeholder="Job Position">
+      <input id="jLocation" required placeholder="Location">
+    </div>
+    <div class="row">
+      <input id="jCategory" required placeholder="Category">
+      <input id="jType" placeholder="Employment Type (e.g. Full-time)">
+    </div>
+    <div class="row">
+      <input id="jMinSalary" type="number" placeholder="Min Salary (e.g. 20000)">
+      <input id="jMaxSalary" type="number" placeholder="Max Salary (e.g. 30000)">
+    </div>
+    <div class="row">
+      <select id="jStatus"><option>OPEN</option><option>CLOSED</option></select>
+    </div>
+    <textarea id="jDesc" required placeholder="Job Description (Key Responsibilities & Overview)"></textarea>
+    <textarea id="jQual" placeholder="Qualifications / Requirements (Put each requirement on a new line)"></textarea>
+    <button type="submit">Save Job Posting</button>
+  </form>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="panel">
+  <button class="close" onclick="closeM('adminModal')">×</button>
+  <h2>Recruitment Dashboard</h2>
+  <div class="tabs">
+    <button id="tabJobs" class="active" onclick="showTab('jobsTab',this)">Job Postings</button>
+  </div>
+  <section id="jobsTab">
+    <div class="metricgrid">
+      <div class="metric"><span>Open Jobs</span><b id="mOpen">0</b></div>
+      <div class="metric"><span>Total Jobs</span><b id="mTotal">0</b></div>
+    </div>
+    <button class="gold" onclick="openJobForm()">＋ Add New Job</button>
+    <div class="tablewrap" style="margin-top:15px">
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Location</th>
+            <th>Salary Range</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobAdmin"></tbody>
+      </table>
+    </div>
+  </section>
+</div></div>
+
+<div class="modal" id="qrModal"><div class="panel" style="max-width:480px">
+  <button class="close" onclick="closeM('qrModal')">×</button>
+  <h2 id="qrTitle">Application QR Code</h2>
+  <div class="qrbox">
+    <img id="qrImg" alt="QR Code">
+    <div>
+      <b>Scan to Apply</b>
+      <p class="small">Use this QR code on posters, social media, or recruitment materials.</p>
+      <button class="primary" onclick="copyCurrentLink()">Copy Application Link</button>
+      <div id="copyNotice" class="notice"></div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+const KEYJ = "tgfs_v3_jobs";
+const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc_YOUR_GOOGLE_FORM_ID_HERE/viewform"; // Replace with your Google Form URL
+
+let jobs = JSON.parse(localStorage.getItem(KEYJ) || "null") || [
+  { 
+    id: 101, 
+    title: "Maintenance Technician", 
+    location: "Metro Manila", 
+    category: "Engineering & Maintenance", 
+    minSalary: 20000, 
+    maxSalary: 28000, 
+    type: "Full-time", 
+    status: "OPEN", 
+    description: "Perform preventive and corrective maintenance, troubleshooting, routine inspections, and general facility operations support.",
+    qualifications: "Vocational diploma or Vocational Course graduate in Mechanical/Electrical/Civil course\nAt least 1-2 years experience in facility or building maintenance\nBasic knowledge in electrical wiring, plumbing, and carpentry\nWilling to work on shifting schedules"
+  },
+  { 
+    id: 102, 
+    title: "Multi-Skilled Technician", 
+    location: "Metro Manila", 
+    category: "Engineering & Maintenance", 
+    minSalary: 22000, 
+    maxSalary: 30000, 
+    type: "Full-time", 
+    status: "OPEN", 
+    description: "Handle complex electrical, mechanical, plumbing, HVAC system repairs and general maintenance activities across facility buildings.",
+    qualifications: "NC II/NC III Certification in Electrical Installation & Maintenance or HVAC\n2+ years relevant hands-on facility technician experience\nStrong troubleshooting abilities for commercial building systems\nGood technical communication skills"
+  },
+  { 
+    id: 103, 
+    title: "HVAC / Aircon Technician", 
+    location: "Metro Manila", 
+    category: "Engineering & Maintenance", 
+    minSalary: 21000, 
+    maxSalary: 29000, 
+    type: "Full-time", 
+    status: "OPEN", 
+    description: "Install, inspect, troubleshoot, clean, and maintain air-conditioning systems (FCU, AHU, VRF/VRV, Chiller systems).",
+    qualifications: "TESDA NC II Certified in RAC (Refrigeration and Air Conditioning)\nProven experience servicing split-type, package, and centralized AC systems\nKnowledge in refrigerant charging and compressor replacement\nPhysical fitness to perform field and roof maintenance tasks"
+  }
+];
+
+let currentLink = "";
+
+function save() { localStorage.setItem(KEYJ, JSON.stringify(jobs)); }
+function esc(s) { return String(s??"").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m])); }
+
+function sharePortal() {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => {
+      alert("Main Home Page link copied to clipboard!\n\nLink: " + url);
+    });
+  } else {
+    prompt("Copy this home page link to share with applicants:", url);
+  }
+}
+
+function formatSalary(j) {
+  if (j.minSalary && j.maxSalary) {
+    return `₱${Number(j.minSalary).toLocaleString()} - ₱${Number(j.maxSalary).toLocaleString()}`;
+  } else if (j.minSalary) {
+    return `From ₱${Number(j.minSalary).toLocaleString()}`;
+  } else if (j.salary) {
+    return j.salary;
+  }
+  return "Competitive / Negotiable";
+}
+
+function renderQualifications(text) {
+  if (!text || !text.trim()) return "";
+  let items = text.split("\n").filter(line => line.trim().length > 0);
+  if (!items.length) return "";
+  return `
+    <div class="section-title">Qualifications & Requirements</div>
+    <ul class="qualifications-list">
+      ${items.map(item => `<li>${esc(item.trim())}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function renderJobs() {
+  let q = search.value.toLowerCase(), c = cat.value, l = loc.value, s = stat.value;
+  let arr = jobs.filter(j => (!q || [j.title, j.location, j.category, j.description, j.qualifications].join(" ").toLowerCase().includes(q)) && (!c || j.category === c) && (!l || j.location === l) && (!s || j.status === s));
+  let jobsDiv = document.getElementById("jobs");
+  countFilters();
+  
+  jobsDiv.innerHTML = arr.length ? arr.map(j => `
+    <article class="job">
+      <span class="status ${j.status === "OPEN" ? "open" : "closed"}">${j.status}</span>
+      <h3>${esc(j.title)}</h3>
+      <span class="tag">${esc(j.category)}</span>
+      <div class="meta">📍 ${esc(j.location)}<br>💼 ${esc(j.type || "Full-time")}</div>
+      <div class="salary">💰 ${formatSalary(j)}</div>
+      <p style="margin-bottom: 8px;">${esc(j.description)}</p>
+      ${renderQualifications(j.qualifications)}
+      <div class="actions">
+        ${j.status === "OPEN" 
+          ? `<a href="${GOOGLE_FORM_URL}" target="_blank" class="btn-link primary">Apply Now</a>`
+          : `<button class="primary" disabled>Closed</button>`
+        }
+        <button class="secondary" onclick="showQR(${j.id})">▦ QR</button>
+        <button class="secondary" onclick="copyLink()">🔗 Copy Link</button>
+      </div>
+    </article>
+  `).join("") : `<div class="empty">No job openings found.</div>`;
+}
+
+function countFilters() {
+  let cs = [...new Set(jobs.map(j => j.category))].sort(), ls = [...new Set(jobs.map(j => j.location))].sort(), cv = cat.value, lv = loc.value;
+  cat.innerHTML = '<option value="">All Categories</option>' + cs.map(x => `<option>${esc(x)}</option>`).join("");
+  loc.innerHTML = '<option value="">All Locations</option>' + ls.map(x => `<option>${esc(x)}</option>`).join("");
+  cat.value = cv; loc.value = lv;
+}
+
+function copyLink() {
+  navigator.clipboard?.writeText(GOOGLE_FORM_URL).then(() => alert("Application Google Form link copied to clipboard!"));
+}
+
+function showQR(id) {
+  let j = jobs.find(x => x.id === id);
+  currentLink = GOOGLE_FORM_URL;
+  qrTitle.textContent = j.title + " — Apply";
+  qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(currentLink);
+  copyNotice.style.display = "none";
+  document.getElementById("qrModal").classList.add("show");
+}
+
+function copyCurrentLink() {
+  navigator.clipboard?.writeText(currentLink).then(() => {
+    copyNotice.textContent = "Application link copied!";
+    copyNotice.style.display = "block";
+  });
+}
+
+function openAdmin() {
+  let pass = prompt("Enter Admin Password:");
+  if (pass === "010596") {
+    renderAdmin();
+    document.getElementById("adminModal").classList.add("show");
+  } else if (pass !== null) {
+    alert("Incorrect Password!");
+  }
+}
+
+function openJobForm(id = null) {
+  document.getElementById("jobModal").classList.add("show");
+  if (id) {
+    let j = jobs.find(x => x.id === id);
+    editId.value = j.id;
+    jTitle.value = j.title;
+    jLocation.value = j.location;
+    jCategory.value = j.category;
+    jMinSalary.value = j.minSalary || "";
+    jMaxSalary.value = j.maxSalary || "";
+    jType.value = j.type || "";
+    jStatus.value = j.status;
+    jDesc.value = j.description;
+    jQual.value = j.qualifications || "";
+  } else {
+    document.querySelector("#jobModal form").reset();
+    editId.value = "";
+  }
+}
+
+function saveJob(e) {
+  e.preventDefault();
+  let data = {
+    title: jTitle.value,
+    location: jLocation.value,
+    category: jCategory.value,
+    minSalary: jMinSalary.value ? Number(jMinSalary.value) : "",
+    maxSalary: jMaxSalary.value ? Number(jMaxSalary.value) : "",
+    type: jType.value,
+    status: jStatus.value,
+    description: jDesc.value,
+    qualifications: jQual.value
+  };
+  if (editId.value) {
+    Object.assign(jobs.find(x => x.id == editId.value), data);
+  } else {
+    jobs.unshift({ id: Date.now(), ...data });
+  }
+  save();
+  closeM("jobModal");
+  renderJobs();
+  renderAdmin();
+}
+
+function deleteJob(id) {
+  if (confirm("Delete this job posting?")) {
+    jobs = jobs.filter(j => j.id !== id);
+    save();
+    renderJobs();
+    renderAdmin();
+  }
+}
+
+function toggleJob(id) {
+  let j = jobs.find(x => x.id === id);
+  j.status = j.status === "OPEN" ? "CLOSED" : "OPEN";
+  save();
+  renderJobs();
+  renderAdmin();
+}
+
+function renderAdmin() {
+  mOpen.textContent = jobs.filter(j => j.status === "OPEN").length;
+  mTotal.textContent = jobs.length;
+  jobAdmin.innerHTML = jobs.map(j => `
+    <tr>
+      <td><b>${esc(j.title)}</b><br><span class="small">${esc(j.category)}</span></td>
+      <td>${esc(j.location)}</td>
+      <td>${formatSalary(j)}</td>
+      <td><span class="status ${j.status === "OPEN" ? "open" : "closed"}">${j.status}</span></td>
+      <td>
+        <button class="secondary" onclick="openJobForm(${j.id})">Edit</button> 
+        <button class="secondary" onclick="toggleJob(${j.id})">${j.status === "OPEN" ? "Close" : "Open"}</button> 
+        <button class="secondary" onclick="showQR(${j.id})">QR</button> 
+        <button class="danger" onclick="deleteJob(${j.id})">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function closeM(id) { document.getElementById(id).classList.remove("show"); }
+
+renderJobs();
+</script>
+</body>
+</html>
